@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Economics Mini App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #1e1e2d; /* Telegram-style dark */
+      color: #fff;
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+
+    ::selection {
+      background: none;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    p {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    #content-wrapper {
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    @media screen {
+      body:after {
+        content: '';
+        display: block;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        pointer-events: none;
+        background: rgba(0, 0, 0, 0);
+        z-index: 9999;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="content-wrapper">
+    <h1 id="title">Loading...</h1>
+    <p id="content"></p>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <script>
+    const topics = {
+      "demand": {
+        title: "Law of Demand",
+        content: `The Law of Demand states that when the price of a good falls, the quantity demanded rises, and when the price rises, the quantity demanded falls, assuming other factors remain constant.
+
+Example:
+If the price of coffee decreases, more people will buy coffee.`
+      },
+      "supply": {
+        title: "Law of Supply",
+        content: `The Law of Supply states that when the price of a good increases, producers are willing to supply more of it; when the price decreases, they supply less.
+
+Example:
+Farmers grow more wheat if the market price of wheat rises.`
+      },
+      "gdp": {
+        title: "Gross Domestic Product (GDP)",
+        content: `GDP is the total value of all goods and services produced within a country during a specific period.
+
+Types of GDP:
+- Nominal GDP: measured at current prices
+- Real GDP: adjusted for inflation
+- Per Capita GDP: GDP per person
+
+GDP measures economic performance and growth.`
+      },
+      "inflation": {
+        title: "Inflation",
+        content: `Inflation is the rise in the general price level of goods and services over time.
+
+Key points:
+- Measured by Consumer Price Index (CPI).
+- Reduces purchasing power.
+- Moderate inflation can encourage spending, but high inflation harms the economy.
+
+Example:
+If annual inflation is 10%, an item costing 100 birr today will cost 110 birr next year.`
+      }
+    };
+
+    function updateContent(topicKey) {
+      const titleElement = document.getElementById("title");
+      const contentElement = document.getElementById("content");
+
+      const topic = topics[topicKey];
+
+      if (topic) {
+        titleElement.textContent = topic.title;
+        contentElement.textContent = topic.content;
+      } else {
+        titleElement.textContent = "Topic Not Found";
+        contentElement.textContent = "This topic is not in our database. Use the bot to get a valid topic link.";
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let topicKey = null;
+
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        if (Telegram.WebApp.initDataUnsafe?.start_param) {
+          topicKey = Telegram.WebApp.initDataUnsafe.start_param;
+        }
+      }
+
+      if (!topicKey) {
+        const urlParams = new URLSearchParams(window.location.search);
+        topicKey = urlParams.get("topic");
+      }
+
+      if (topicKey) {
+        updateContent(topicKey);
+      } else {
+        document.getElementById("title").textContent = "Welcome to Grade 9 Economics tutorials _stay with us!";
+      }
+    });
+  </script>
+</body>
+</html>
